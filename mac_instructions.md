@@ -3,7 +3,7 @@
 Running CLIPasso on an Apple M-series Mac requires several non-obvious steps.
 The original repo targets CUDA GPUs and Python 3.7 / PyTorch 1.7.1 (circa 2022).
 This guide documents everything needed to run it on an **Apple Silicon M4 Max**
-(no CUDA, macOS 25.x, AppleClang 17, CMake 4.x).
+(no CUDA, macOS 25.x, AppleClang 17, CMake 4.x) with **MPS acceleration**.
 
 ---
 
@@ -16,6 +16,27 @@ This guide documents everything needed to run it on an **Apple Silicon M4 Max**
 | Xcode CLT | AppleClang 17.0.0 |
 | CMake | 4.2.1 (Homebrew) |
 | conda | 25.11.1 |
+
+---
+
+## How the pipeline works on M4
+
+```
+pydiffvg (C++ render, CPU only)
+        │  Bézier → pixels (CPU tensor)
+        ▼
+  .to(args.device)   ← moves image to MPS
+        │
+   CLIP + Loss (MPS)
+        │
+  .backward()        ← gradients on MPS
+        │
+  optimizer.step_()  ← point updates on MPS (points params)
+```
+
+- **pydiffvg** has no Metal/MPS backend — it always runs on CPU
+- **CLIP feature extraction and all loss computations** run on MPS (Apple GPU)
+- Gradient flow works correctly because tensors are moved between devices with `.to()`
 
 ---
 
@@ -49,10 +70,6 @@ $PYTHON -c "import torch; print(torch.__version__); print('MPS:', torch.backends
 # torch: 2.10.0
 # MPS: True
 ```
-
-> **Why not CUDA?** Apple Silicon uses Metal (MPS) for GPU acceleration, not CUDA.
-> The CLIPasso rendering pipeline uses pydiffvg which does not support MPS, so it runs
-> on CPU. CLIP and loss computations run on CPU too — this is fast enough on M4 Max.
 
 ---
 
@@ -229,7 +246,6 @@ $PIP install \
 | scikit-learn | 1.7.2 |
 | opencv-python | 4.11.0.86 |
 | matplotlib | 3.10.8 |
-| Pillow | (via torch deps) |
 | moviepy | 1.0.3 |
 | wandb | 0.25.0 |
 | jupyterlab | 4.5.4 |
@@ -246,12 +262,11 @@ $PYTHON -m ipykernel install --user --name clipasso --display-name "CLIPasso (Py
 
 ## Step 7 — Code patches
 
-Three source files in the repo use APIs that were removed in modern Python/PyTorch/scipy.
+Seven source files require patches for modern Python/PyTorch/scipy/macOS compatibility.
 
 ### Patch A — `models/painter_params.py` line 10
 
-`scipy.ndimage.filters` was a separate submodule that was **removed in scipy 1.8**.
-The public API moved to `scipy.ndimage` directly.
+`scipy.ndimage.filters` was a separate submodule **removed in scipy 1.8**.
 
 ```python
 # Before:
@@ -261,28 +276,37 @@ from scipy.ndimage.filters import gaussian_filter
 from scipy.ndimage import gaussian_filter
 ```
 
-### Patch B — `config.py` lines 16–17
+### Patch B — `config.py` — CUDA seed guard + MPS device detection
 
-`torch.cuda.manual_seed()` does not crash on a no-CUDA build in modern PyTorch,
-but guarding it is safer and makes the intent clear.
+Guard CUDA seed calls and add MPS device detection:
 
 ```python
-# Before:
-    torch.manual_seed(seed)
-    torch.cuda.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-
-# After:
+# set_seed() — guard CUDA calls:
+def set_seed(seed):
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed(seed)
         torch.cuda.manual_seed_all(seed)
+
+# Device selection — after parsing args:
+if args.use_gpu:
+    if torch.cuda.is_available() and torch.cuda.device_count() > 0:
+        args.device = torch.device("cuda")
+    elif torch.backends.mps.is_available():
+        args.device = torch.device("mps")
+    else:
+        args.device = torch.device("cpu")
+else:
+    args.device = torch.device("cpu")
+
+# pydiffvg must always use CPU (no MPS backend):
+pydiffvg.set_use_gpu(torch.cuda.is_available() and args.use_gpu)
+pydiffvg.set_device(args.device if args.device.type != "mps" else torch.device("cpu"))
 ```
 
-### Patch C — `CLIP_/clip/auxilary.py` line 16
+### Patch C — `CLIP_/clip/auxilary.py` line ~16
 
-`torch.nn.functional._pad` was a **private API** that was removed in PyTorch 2.x.
-The public equivalent is `torch.nn.functional.pad`.
+`torch.nn.functional._pad` was a **private API removed in PyTorch 2.x**.
 
 ```python
 # Before:
@@ -292,54 +316,157 @@ pad = F._pad
 pad = F.pad
 ```
 
+### Patch D — `models/loss.py` — pin CLIP models to float32
+
+On MPS, CLIP loads with mixed float16/float32. BatchNorm requires consistent dtype.
+Add `.float()` after loading each CLIP model:
+
+```python
+# CLIPLoss.__init__:
+self.model, clip_preprocess = clip.load('ViT-B/32', args.device, jit=False)
+self.model = self.model.float()  # pin to float32 — MPS BatchNorm requires consistent dtype
+self.model.eval()
+
+# CLIPConvLoss.__init__:
+self.model, clip_preprocess = clip.load(self.clip_model_name, args.device, jit=False)
+self.model = self.model.float()  # pin to float32 — MPS BatchNorm requires consistent dtype
+```
+
+### Patch E — `models/painter_params.py` — CLIP float32 + CPU stroke points + MPS device fix
+
+Three sub-patches in `painter_params.py`:
+
+**E1** — Pin attention CLIP models to float32 (same BatchNorm issue):
+```python
+# define_attention_input() and clip_attn():
+model, preprocess = clip.load(self.saliency_clip_model, device=self.device, jit=False)
+model.float().eval().to(self.device)
+```
+
+**E2** — Stroke points must be plain CPU tensors (pydiffvg requirement):
+```python
+# get_path() — line ~131:
+points = torch.tensor(points)  # always CPU — pydiffvg requires CPU tensors
+# (do NOT add .to(self.device) here)
+```
+
+**E3** — Alpha compositing must use `img.device` not `self.device` (img comes from pydiffvg on CPU):
+```python
+# init_image():
+img = img[:, :, 3:4] * img[:, :, :3] + torch.ones(img.shape[0], img.shape[1], 3, device=img.device) * (1 - img[:, :, 3:4])
+
+# get_image():
+img = opacity * img[:, :, :3] + torch.ones(img.shape[0], img.shape[1], 3, device=img.device) * (1 - opacity)
+```
+
+### Patch F — `sketch_utils.py` — U2Net device fix
+
+U2Net must be loaded to the same device as the input tensor (MPS or CPU):
+
+```python
+# Before:
+net = U2NET(3, 1)
+if torch.cuda.is_available() and args.use_gpu:
+    net.load_state_dict(torch.load(model_dir))
+    net.to(args.device)
+else:
+    net.load_state_dict(torch.load(model_dir, map_location='cpu'))
+net.eval()
+
+# After:
+net = U2NET(3, 1)
+net.load_state_dict(torch.load(model_dir, map_location=args.device))
+net.to(args.device)
+net.eval()
+```
+
+### Patch G — `run_object_sketching.py` — macOS multiprocess fixes
+
+Three sub-patches:
+
+**G1** — Guard `mp.Manager()` inside `if multiprocess:` (crashes in Jupyter on macOS even when multiprocess=0):
+```python
+# Before:
+manager = mp.Manager()
+losses_all = manager.dict()
+
+# After:
+if multiprocess:
+    manager = mp.Manager()
+    losses_all = manager.dict()
+else:
+    losses_all = {}
+```
+
+**G2** — Treat MPS as a valid GPU (so `use_gpu=True` is passed to subprocess):
+```python
+if not torch.cuda.is_available() and not torch.backends.mps.is_available():
+    use_gpu = False
+    print("No GPU found (CUDA or MPS), running with CPU instead.")
+elif not torch.cuda.is_available() and torch.backends.mps.is_available():
+    print("Using Apple MPS backend (CLIP/loss on MPS, pydiffvg render on CPU).")
+```
+
+**G3** — Guard display pool call inside `if multiprocess:`:
+```python
+# Before:
+if args.display:
+    time.sleep(10)
+    P.apply_async(...)
+
+# After:
+if args.display and multiprocess:
+    time.sleep(10)
+    P.apply_async(...)
+```
+
 ---
 
 ## Step 8 — Notebook adjustments for M4
 
 Open `CLIPasso-local-demo.ipynb` and note the following cell changes:
 
-### Cell 3 — GPU setup (was CUDA-only)
+### Cell 3 — GPU setup (MPS-aware)
 
 ```python
 import torch
 
-# Apple Silicon M4 Max: no CUDA, code falls back to CPU automatically
 gpunum = 0
-device = "cpu"  # pydiffvg does not support MPS; CPU mode is used
+if torch.backends.mps.is_available():
+    device = "mps"
+    print("GPU: Apple MPS (CLIP/loss on MPS, pydiffvg render on CPU)")
+else:
+    device = "cpu"
+    print("GPU: not available, running on CPU")
 
 print("=" * 50)
 print(f"Processing [{target_image}] ...")
 img_ = Image_colab(target_)
 display(img_)
-print(f"CUDA available: {torch.cuda.is_available()}")
-print(f"MPS available:  {torch.backends.mps.is_available()}")
-print(f"Running on:     CPU (pydiffvg CPU-only mode)")
 print("=" * 50)
 ```
 
-### Cell 4 — Sketch command (was multiprocess + 1001 iters)
+### Cell 4 — Sketch command (f-string to fix `%run` variable substitution)
 
 ```python
 mask_object = 0
 fix_scale = 0
 num_strokes = input("number of strokes (e.g. 8, 16, 32):")
 
-# M4 Max local settings:
-#   --num_sketches 1   → single trial (faster, no multiprocess overhead)
-#   --multiprocess 0   → avoid macOS fork issues with PyTorch
-#   --num_iter 500     → good quality, ~5-15 min on CPU
-%run run_object_sketching.py --target_file $target_image --num_sketches 1 \
-            --mask_object $mask_object --fix_scale $fix_scale --num_strokes $num_strokes \
-            --multiprocess 0 --num_iter 500 \
-            -display --gpunum $gpunum
+# Build command as a single string — %run $var substitution breaks across multiline continuations
+_cmd = f"run_object_sketching.py --target_file {target_image} --num_sketches 1 --mask_object {mask_object} --fix_scale {fix_scale} --num_strokes {num_strokes} --multiprocess 0 --num_iter 500 --gpunum {gpunum}"
+%run $_cmd
 ```
 
-**Why `--multiprocess 0`?** The original notebook uses `mp.Pool(10)` via Python's
-`multiprocessing`. On macOS, PyTorch triggers a fork-safety warning that can cause
+**Why f-string?** Jupyter's `%run` magic expands `$varname` tokens in the command string.
+With multiline `\` continuations, the substitution breaks silently and passes the literal
+`$mask_object` string to argparse, which rejects it. Building the command as a Python
+f-string first (which Python evaluates before `%run` sees it) avoids this entirely.
+
+**Why `--multiprocess 0`?** On macOS, PyTorch triggers a fork-safety warning that can cause
 hangs or crashes. Sequential mode (`--multiprocess 0`) avoids this entirely.
 
-**Why `--num_sketches 1`?** The default runs 3 trials and picks the best one.
-On CPU with a single trial, a 500-iteration sketch completes in ~5–15 minutes on M4 Max.
+**Why `--num_sketches 1`?** Single trial — no multiprocess overhead.
 Increase to 2–3 once you've confirmed everything works.
 
 ---
@@ -360,7 +487,7 @@ python painterly_rendering.py target_images/camel.png \
   --output_dir output_sketches/test/ \
   --num_iter 50 \
   --seed 0 \
-  --use_gpu 0
+  --use_gpu 1
 ```
 
 On first run, `run_object_sketching.py` automatically downloads the U2Net segmentation
@@ -368,17 +495,15 @@ weights (~170 MB) to `U2Net_/saved_models/u2net.pth` via `gdown`.
 
 ---
 
-## Why CPU and not MPS?
+## Expected performance (M4 Max, 500 iterations, 16 strokes)
 
-pydiffvg is a C++ extension compiled with either CUDA or CPU backends. The CPU backend
-is a pure-C++ implementation using the Thrust parallel algorithms library. pydiffvg has
-no Metal/MPS backend.
+| Mode | Time estimate |
+|------|--------------|
+| CPU only | ~10–15 min |
+| MPS (CLIP on GPU, pydiffvg on CPU) | ~3–8 min |
 
-The gradient optimization loop requires that all tensors involved in the backward pass
-share the same device. Since pydiffvg's output is CPU-based, everything stays on CPU.
-
-The M4 Max CPU is fast enough for this workload: a 500-iteration sketch with 16 strokes
-takes roughly 5–15 minutes.
+The MPS speedup comes from CLIP's ViT-B/32 transformer running on the M4's GPU cores
+instead of CPU cores.
 
 ---
 
@@ -386,11 +511,15 @@ takes roughly 5–15 minutes.
 
 | File | Change | Reason |
 |------|--------|--------|
+| `painterly_rendering.py` | `os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")` early in file | Anti-aliased bilinear backward not implemented on MPS |
 | `models/painter_params.py:10` | `scipy.ndimage.filters` → `scipy.ndimage` | Removed in scipy 1.8 |
-| `config.py:16-17` | Guard `cuda.manual_seed` calls | Clarity on non-CUDA builds |
-| `CLIP_/clip/auxilary.py:16` | `F._pad` → `F.pad` | Private API removed in torch 2.x |
-| `CLIPasso-local-demo.ipynb` Cell 3 | Replace CUDA check with M4-aware output | No CUDA on Apple Silicon |
-| `CLIPasso-local-demo.ipynb` Cell 4 | `--num_sketches 1 --multiprocess 0 --num_iter 500` | macOS fork safety + sensible defaults |
-| `run_object_sketching.py:80` | Guard `mp.Manager()` inside `if multiprocess:` | Manager spawn crashes in Jupyter on macOS even with `--multiprocess 0` |
+| `config.py` | Guard `cuda.manual_seed`; add MPS device detection; pin pydiffvg to CPU | Non-CUDA builds + MPS support |
+| `CLIP_/clip/auxilary.py` | `F._pad` → `F.pad` | Private API removed in torch 2.x |
+| `models/loss.py` | `.float()` after CLIP model loads (CLIPLoss, CLIPConvLoss) | MPS BatchNorm requires float32 |
+| `models/painter_params.py` | `.float()` for attention CLIP; CPU stroke points; `img.device` in compositing | MPS split-device pipeline |
+| `sketch_utils.py` | Load U2Net with `map_location=args.device` | Model/input device mismatch on MPS |
+| `run_object_sketching.py` | Guard `mp.Manager()`; treat MPS as GPU; guard display pool | macOS multiprocess safety |
+| `CLIPasso-local-demo.ipynb` Cell 3 | MPS-aware device setup | No CUDA on Apple Silicon |
+| `CLIPasso-local-demo.ipynb` Cell 4 | f-string command; `--num_sketches 1 --multiprocess 0` | Fix `%run` var substitution; macOS fork safety |
 | `simonbohnen/diffvg` `setup.py` | `-D_VSTD=std` compile flag | `_VSTD` removed in AppleClang 17 libc++ |
 | `simonbohnen/diffvg` `setup.py` | `-DPYTHON_EXECUTABLE=sys.executable` | Prevent CMake picking Homebrew Python 3.14 |

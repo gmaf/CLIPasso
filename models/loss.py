@@ -84,6 +84,7 @@ class CLIPLoss(torch.nn.Module):
         self.args = args
         self.model, clip_preprocess = clip.load(
             'ViT-B/32', args.device, jit=False)
+        self.model = self.model.float()  # pin to float32 — MPS BatchNorm requires consistent dtype
         self.model.eval()
         self.preprocess = transforms.Compose(
             [clip_preprocess.transforms[-1]])  # clip normalisation
@@ -352,6 +353,7 @@ class CLIPConvLoss(torch.nn.Module):
 
         self.model, clip_preprocess = clip.load(
             self.clip_model_name, args.device, jit=False)
+        self.model = self.model.float()  # pin to float32 — MPS BatchNorm requires consistent dtype
 
         if self.clip_model_name.startswith("ViT"):
             self.visual_encoder = CLIPVisualEncoder(self.model)

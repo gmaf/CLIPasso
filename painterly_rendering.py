@@ -10,6 +10,10 @@ import sys
 import time
 import traceback
 
+# Some MPS ops (e.g. anti-aliased bilinear upsample backward) are not yet
+# implemented for MPS. Fall back to CPU for those ops automatically.
+os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+
 import numpy as np
 import PIL
 import torch

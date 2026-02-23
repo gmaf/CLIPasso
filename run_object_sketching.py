@@ -59,10 +59,11 @@ num_iter = args.num_iter
 save_interval = 10
 use_gpu = not args.cpu
 
-if not torch.cuda.is_available():
+if not torch.cuda.is_available() and not torch.backends.mps.is_available():
     use_gpu = False
-    print("CUDA is not configured with GPU, running with CPU instead.")
-    print("Note that this will be very slow, it is recommended to use colab.")
+    print("No GPU found (CUDA or MPS), running with CPU instead.")
+elif not torch.cuda.is_available() and torch.backends.mps.is_available():
+    print("Using Apple MPS backend (CLIP/loss on MPS, pydiffvg render on CPU).")
 
 if args.colab:
     print("=" * 50)

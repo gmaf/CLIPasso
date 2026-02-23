@@ -129,12 +129,17 @@ def parse_arguments():
                    config=args, name=args.wandb_name, id=wandb.util.generate_id())
 
     if args.use_gpu:
-        args.device = torch.device("cuda" if (
-            torch.cuda.is_available() and torch.cuda.device_count() > 0) else "cpu")
+        if torch.cuda.is_available() and torch.cuda.device_count() > 0:
+            args.device = torch.device("cuda")
+        elif torch.backends.mps.is_available():
+            args.device = torch.device("mps")
+        else:
+            args.device = torch.device("cpu")
     else:
         args.device = torch.device("cpu")
+    # pydiffvg only supports CUDA or CPU — never MPS
     pydiffvg.set_use_gpu(torch.cuda.is_available() and args.use_gpu)
-    pydiffvg.set_device(args.device)
+    pydiffvg.set_device(args.device if args.device.type != "mps" else torch.device("cpu"))
     return args
 
 

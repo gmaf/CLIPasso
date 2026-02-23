@@ -262,11 +262,8 @@ def get_mask_u2net(args, pil_im):
 
     model_dir = os.path.join("./U2Net_/saved_models/u2net.pth")
     net = U2NET(3, 1)
-    if torch.cuda.is_available() and args.use_gpu:
-        net.load_state_dict(torch.load(model_dir))
-        net.to(args.device)
-    else:
-        net.load_state_dict(torch.load(model_dir, map_location='cpu'))
+    net.load_state_dict(torch.load(model_dir, map_location=args.device))
+    net.to(args.device)
     net.eval()
     with torch.no_grad():
         d1, d2, d3, d4, d5, d6, d7 = net(input_im_trans.detach())

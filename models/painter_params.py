@@ -98,7 +98,7 @@ class Painter(torch.nn.Module):
             self.optimize_flag = [True for i in range(len(self.shapes))]
         
         img = self.render_warp()
-        img = img[:, :, 3:4] * img[:, :, :3] + torch.ones(img.shape[0], img.shape[1], 3, device = self.device) * (1 - img[:, :, 3:4])
+        img = img[:, :, 3:4] * img[:, :, :3] + torch.ones(img.shape[0], img.shape[1], 3, device=img.device) * (1 - img[:, :, 3:4])
         img = img[:, :, :3]
         # Convert img from HWC to NCHW
         img = img.unsqueeze(0)
@@ -109,7 +109,7 @@ class Painter(torch.nn.Module):
     def get_image(self):
         img = self.render_warp()
         opacity = img[:, :, 3:4]
-        img = opacity * img[:, :, :3] + torch.ones(img.shape[0], img.shape[1], 3, device = self.device) * (1 - opacity)
+        img = opacity * img[:, :, :3] + torch.ones(img.shape[0], img.shape[1], 3, device=img.device) * (1 - opacity)
         img = img[:, :, :3]
         # Convert img from HWC to NCHW
         img = img.unsqueeze(0)
@@ -128,7 +128,7 @@ class Painter(torch.nn.Module):
                 p1 = (p0[0] + radius * (random.random() - 0.5), p0[1] + radius * (random.random() - 0.5))
                 points.append(p1)
                 p0 = p1
-        points = torch.tensor(points).to(self.device)
+        points = torch.tensor(points)  # always CPU — pydiffvg requires CPU tensors
         points[:, 0] *= self.canvas_width
         points[:, 1] *= self.canvas_height
         
@@ -234,7 +234,7 @@ class Painter(torch.nn.Module):
 
     def define_attention_input(self, target_im):
         model, preprocess = clip.load(self.saliency_clip_model, device=self.device, jit=False)
-        model.eval().to(self.device)
+        model.float().eval().to(self.device)
         data_transforms = transforms.Compose([
                     preprocess.transforms[-1],
                 ])
@@ -243,7 +243,7 @@ class Painter(torch.nn.Module):
 
     def clip_attn(self):
         model, preprocess = clip.load(self.saliency_clip_model, device=self.device, jit=False)
-        model.eval().to(self.device)
+        model.float().eval().to(self.device)
         text_input = clip.tokenize([self.text_target]).to(self.device)
 
         if "RN" in self.saliency_clip_model:

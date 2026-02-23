@@ -517,7 +517,7 @@ instead of CPU cores.
 | `CLIP_/clip/auxilary.py` | `F._pad` → `F.pad` | Private API removed in torch 2.x |
 | `models/loss.py` | `.float()` after CLIP model loads (CLIPLoss, CLIPConvLoss) | MPS BatchNorm requires float32 |
 | `models/painter_params.py` | `.float()` for attention CLIP; CPU stroke points; `img.device` in compositing | MPS split-device pipeline |
-| `sketch_utils.py` | Load U2Net with `map_location=args.device` | Model/input device mismatch on MPS |
+| `sketch_utils.py` | Load U2Net with `map_location=args.device`; `img.device` in compositing | Model/input device mismatch on MPS |
 | `run_object_sketching.py` | Guard `mp.Manager()`; treat MPS as GPU; guard display pool | macOS multiprocess safety |
 | `CLIPasso-local-demo.ipynb` Cell 3 | MPS-aware device setup | No CUDA on Apple Silicon |
 | `CLIPasso-local-demo.ipynb` Cell 4 | f-string command; `--num_sketches 1 --multiprocess 0` | Fix `%run` var substitution; macOS fork safety |

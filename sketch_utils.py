@@ -97,7 +97,7 @@ def log_sketch_summary_final(path_svg, use_wandb, device, epoch, loss, title):
 
     img = img[:, :, 3:4] * img[:, :, :3] + \
         torch.ones(img.shape[0], img.shape[1], 3,
-                   device=device) * (1 - img[:, :, 3:4])
+                   device=img.device) * (1 - img[:, :, 3:4])
     img = img[:, :, :3]
     plt.imshow(img.cpu().numpy())
     plt.axis("off")
@@ -148,7 +148,7 @@ def read_svg(path_svg, device, multiply=False):
                   *scene_args)
     img = img[:, :, 3:4] * img[:, :, :3] + \
         torch.ones(img.shape[0], img.shape[1], 3,
-                   device=device) * (1 - img[:, :, 3:4])
+                   device=img.device) * (1 - img[:, :, 3:4])
     img = img[:, :, :3]
     return img
 

@@ -4,3 +4,4 @@ U2Net_/
 .cache/
 .nv/
 diffvg/
+.log

@@ -8,6 +8,7 @@ import argparse
 import multiprocessing as mp
 import os
 import subprocess as sp
+from pathlib import Path
 from shutil import copyfile
 
 import numpy as np
@@ -36,6 +37,12 @@ parser.add_argument('-colab', action='store_true')
 parser.add_argument('-cpu', action='store_true')
 parser.add_argument('-display', action='store_true')
 parser.add_argument('--gpunum', type=int, default=0)
+parser.add_argument("--early_stop_rel_improvement_pct", type=float, default=0.0,
+                    help="minimum relative improvement percent (eval-to-best) required to reset early-stop patience.")
+parser.add_argument("--early_stop_patience", type=int, default=0,
+                    help="number of consecutive eval intervals without enough relative improvement before early stop; 0 disables.")
+parser.add_argument("--early_stop_min_evals", type=int, default=5,
+                    help="minimum number of eval intervals before early stop can trigger.")
 
 args = parser.parse_args()
 
@@ -53,7 +60,9 @@ if not os.path.isfile(f"{abs_path}/U2Net_/saved_models/u2net.pth"):
     sp.run(["gdown", "https://drive.google.com/uc?id=1ao1ovG1Qtx4b7EoskHXmi2E9rp5CHLcZ",
            "-O", "U2Net_/saved_models/"])
 
-test_name = os.path.splitext(args.target_file)[0]
+target_rel_no_ext = Path(args.target_file).with_suffix("")
+test_name = str(target_rel_no_ext).replace("\\", "/")
+test_name_safe = test_name.replace("/", "__")
 output_dir = f"{abs_path}/output_sketches/{test_name}/"
 if not os.path.exists(output_dir):
     os.makedirs(output_dir)
@@ -86,6 +95,7 @@ losses_all = manager.dict()
 
 
 def run(seed, wandb_name):
+    early_stop_rel = max(args.early_stop_rel_improvement_pct, 0.0) / 100.0
     exit_code = sp.run(["python", "painterly_rendering.py", target,
                             "--num_paths", str(args.num_strokes),
                             "--output_dir", output_dir,
@@ -99,7 +109,10 @@ def run(seed, wandb_name):
                             "--mask_object_attention", str(
                                 args.mask_object),
                             "--display_logs", str(int(args.colab)),
-                            "--display", str(int(args.display))])
+                            "--display", str(int(args.display)),
+                            "--early_stop_rel_improvement", str(early_stop_rel),
+                            "--early_stop_patience", str(args.early_stop_patience),
+                            "--early_stop_min_evals", str(args.early_stop_min_evals)])
     if exit_code.returncode:
         sys.exit(1)
 
@@ -144,7 +157,7 @@ if multiprocess:
     P = mp.Pool(ncpus)  # Generate pool of workers
 
 for seed in seeds:
-    wandb_name = f"{test_name}_{args.num_strokes}strokes_seed{seed}"
+    wandb_name = f"{test_name_safe}_{args.num_strokes}strokes_seed{seed}"
     if multiprocess:
         P.apply_async(run, (seed, wandb_name))
     else:
@@ -152,7 +165,11 @@ for seed in seeds:
 
 if args.display:
     time.sleep(10)
-    P.apply_async(display_, (0, f"{test_name}_{args.num_strokes}strokes_seed0"))
+    display_name = f"{test_name_safe}_{args.num_strokes}strokes_seed0"
+    if multiprocess:
+        P.apply_async(display_, (0, display_name))
+    else:
+        display_(0, display_name)
 
 if multiprocess:
     P.close()

@@ -76,10 +76,12 @@ def main(args):
     optimizer = PainterOptimizer(args, renderer)
     counter = 0
     configs_to_save = {"loss_eval": []}
-    best_loss, best_fc_loss = 100, 100
+    best_loss, best_fc_loss = float("inf"), float("inf")
     best_iter, best_iter_fc = 0, 0
     min_delta = 1e-5
     terminate = False
+    eval_count = 0
+    stale_eval_count = 0
 
     renderer.set_random_noise(0)
     img = renderer.init_image(stage=0)
@@ -116,6 +118,7 @@ def main(args):
                 losses_dict_eval = loss_func(sketches, inputs, renderer.get_color_parameters(
                 ), renderer.get_points_parans(), counter, optimizer, mode="eval")
                 loss_eval = sum(list(losses_dict_eval.values()))
+                loss_eval_value = loss_eval.item()
                 configs_to_save["loss_eval"].append(loss_eval.item())
                 for k in losses_dict_eval.keys():
                     if k not in configs_to_save.keys():
@@ -129,15 +132,43 @@ def main(args):
                 # print(
                 #     f"eval iter[{epoch}/{args.num_iter}] loss[{loss.item()}] time[{time.time() - start}]")
 
-                cur_delta = loss_eval.item() - best_loss
-                if abs(cur_delta) > min_delta:
-                    if cur_delta < 0:
-                        best_loss = loss_eval.item()
-                        best_iter = epoch
-                        terminate = False
-                        utils.plot_batch(
-                            inputs, sketches, args.output_dir, counter, use_wandb=args.use_wandb, title="best_iter.jpg")
-                        renderer.save_svg(args.output_dir, "best_iter")
+                prev_best_loss = best_loss
+                cur_delta = loss_eval_value - prev_best_loss if math.isfinite(prev_best_loss) else float("-inf")
+                abs_improvement = (prev_best_loss - loss_eval_value) if math.isfinite(prev_best_loss) else float("inf")
+                rel_improvement = 0.0
+                if math.isfinite(prev_best_loss):
+                    denom = max(abs(prev_best_loss), 1e-12)
+                    rel_improvement = max(0.0, abs_improvement / denom)
+
+                if abs_improvement > min_delta:
+                    best_loss = loss_eval_value
+                    best_iter = epoch
+                    terminate = False
+                    utils.plot_batch(
+                        inputs, sketches, args.output_dir, counter, use_wandb=args.use_wandb, title="best_iter.jpg")
+                    renderer.save_svg(args.output_dir, "best_iter")
+
+                eval_count += 1
+                meets_rel_threshold = rel_improvement >= max(args.early_stop_rel_improvement, 0.0)
+                meaningful_improvement = abs_improvement > min_delta and (not math.isfinite(prev_best_loss) or meets_rel_threshold)
+                if meaningful_improvement:
+                    stale_eval_count = 0
+                else:
+                    stale_eval_count += 1
+
+                rel_pct = rel_improvement * 100.0
+                if args.display:
+                    print(
+                        f"[eval {epoch}/{args.num_iter}] loss_eval={loss_eval_value:.6f} "
+                        f"best={best_loss:.6f} rel_improve={rel_pct:.4f}% "
+                        f"stale={stale_eval_count}/{args.early_stop_patience}"
+                    )
+                else:
+                    tqdm.write(
+                        f"[eval {epoch}/{args.num_iter}] loss_eval={loss_eval_value:.6f} "
+                        f"best={best_loss:.6f} rel_improve={rel_pct:.4f}% "
+                        f"stale={stale_eval_count}/{args.early_stop_patience}"
+                    )
 
                 if args.use_wandb:
                     wandb.run.summary["best_loss"] = best_loss
@@ -148,10 +179,24 @@ def main(args):
                         wandb_dict[k + "_eval"] = losses_dict_eval[k].item()
                     wandb.log(wandb_dict, step=counter)
 
-                if abs(cur_delta) <= min_delta:
-                    if terminate:
+                if args.early_stop_patience > 0:
+                    if eval_count >= args.early_stop_min_evals and stale_eval_count >= args.early_stop_patience:
+                        if args.display:
+                            print(
+                                f"[early-stop] epoch={epoch} stale_eval_count={stale_eval_count} "
+                                f"(patience={args.early_stop_patience}, min_rel={args.early_stop_rel_improvement * 100:.4f}%)"
+                            )
+                        else:
+                            tqdm.write(
+                                f"[early-stop] epoch={epoch} stale_eval_count={stale_eval_count} "
+                                f"(patience={args.early_stop_patience}, min_rel={args.early_stop_rel_improvement * 100:.4f}%)"
+                            )
                         break
-                    terminate = True
+                else:
+                    if abs(cur_delta) <= min_delta:
+                        if terminate:
+                            break
+                        terminate = True
 
         if counter == 0 and args.attention_init:
             utils.plot_atten(renderer.get_attn(), renderer.get_thresh(), inputs, renderer.get_inds(),

@@ -46,11 +46,41 @@ From the repository root (`Sketchwars`):
 docker exec -it clipasso_cuda_dev bash
 ```
 
+One-command run (auto-starts/creates container if needed):
+```bash
+./run_clipasso_docker.sh target_images/tralalelo.png
+```
+
+Override defaults:
+```bash
+./run_clipasso_docker.sh target_images/tralalelo.png --num_iter 300 --num_strokes 12
+```
+
 Inside the container:
 ```bash
 cd /workspace/ML/Clipasso/CLIPasso
 python run_clipasso.py --input target_images/camel.png --num_iter 1001 --num_strokes 16 --num_sketches 1
 ```
+
+Batch pipeline (recursive, resumable markers, early-stop):
+```bash
+cd /workspace/ML/Clipasso/CLIPasso
+python run_clipasso_batch.py \
+  --targets_dir target_images \
+  --num_strokes 16 \
+  --num_iter 2001 \
+  --num_sketches 1 \
+  --early_stop_min_improvement_pct 0.15 \
+  --early_stop_patience_evals 6 \
+  --early_stop_min_evals 8 \
+  --adopt_existing_success \
+  --render_preview
+```
+
+Notes:
+- Scans `target_images` recursively, so class folders like `target_images/class_a/*.png` are supported.
+- Creates done/failed/running marker files per image in `output_sketches/...`; completed images are skipped on next run.
+- If a run failed or was interrupted (no done marker), that image is retried on the next run.
 
 You can start Jupyter Lab from the repository root:
 ```bash

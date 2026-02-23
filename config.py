@@ -58,6 +58,12 @@ def parse_arguments():
     parser.add_argument("--save_interval", type=int, default=10)
     parser.add_argument("--eval_interval", type=int, default=10)
     parser.add_argument("--image_scale", type=int, default=224)
+    parser.add_argument("--early_stop_rel_improvement", type=float, default=0.0,
+                        help="minimum relative improvement (fraction) required on eval to reset early-stop patience")
+    parser.add_argument("--early_stop_patience", type=int, default=0,
+                        help="number of eval intervals without enough improvement before early stopping; 0 disables")
+    parser.add_argument("--early_stop_min_evals", type=int, default=5,
+                        help="minimum number of eval intervals before early stop can trigger")
 
     # =================================
     # ======== strokes params =========

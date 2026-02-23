@@ -39,6 +39,9 @@ parser.add_argument('--gpunum', type=int, default=0)
 
 args = parser.parse_args()
 
+if not args.cpu:
+    os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpunum)
+
 multiprocess = not args.colab and args.num_sketches > 1 and args.multiprocess
 
 abs_path = os.path.abspath(os.getcwd())
@@ -70,7 +73,8 @@ if args.colab:
     if args.colab or args.display:
         img_ = Image_colab(target)
         display(img_)
-        print(f"GPU: {use_gpu}, {torch.cuda.current_device()}")
+        current_device = torch.cuda.current_device() if torch.cuda.is_available() else "cpu"
+        print(f"GPU: {use_gpu}, {current_device}")
     print(f"Results will be saved to \n[{output_dir}] ...")
     print("=" * 50)
 

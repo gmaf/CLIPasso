@@ -1,0 +1,289 @@
+[W 2026-02-23 00:01:51.158 ServerApp] ServerApp.token config is deprecated in 2.0. Use IdentityProvider.token.
+[I 2026-02-23 00:01:51.234 ServerApp] jupyter_lsp | extension was successfully linked.
+[I 2026-02-23 00:01:51.235 ServerApp] jupyter_server_terminals | extension was successfully linked.
+[W 2026-02-23 00:01:51.236 LabApp] 'token' has moved from NotebookApp to ServerApp. This config will be passed to ServerApp. Be sure to update your config before our next release.
+[I 2026-02-23 00:01:51.237 ServerApp] jupyterlab | extension was successfully linked.
+[I 2026-02-23 00:01:51.237 ServerApp] jupyterlab_code_formatter | extension was successfully linked.
+[I 2026-02-23 00:01:51.237 ServerApp] jupyterlab_jupytext | extension was successfully linked.
+[I 2026-02-23 00:01:51.237 ServerApp] jupyterlab_tensorboard_pro | extension was successfully linked.
+[I 2026-02-23 00:01:51.239 ServerApp] notebook | extension was successfully linked.
+[I 2026-02-23 00:01:51.352 ServerApp] notebook_shim | extension was successfully linked.
+[I 2026-02-23 00:01:51.365 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2026-02-23 00:01:51.365 ServerApp] jupyter_lsp | extension was successfully loaded.
+[I 2026-02-23 00:01:51.366 ServerApp] jupyter_server_terminals | extension was successfully loaded.
+[I 2026-02-23 00:01:51.368 LabApp] JupyterLab extension loaded from /usr/local/lib/python3.12/dist-packages/jupyterlab
+[I 2026-02-23 00:01:51.368 LabApp] JupyterLab application directory is /usr/local/share/jupyter/lab
+[I 2026-02-23 00:01:51.368 LabApp] Extension Manager is 'pypi'.
+[I 2026-02-23 00:01:51.400 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2026-02-23 00:01:51.400 ServerApp] Registered jupyterlab_code_formatter server extension
+[I 2026-02-23 00:01:51.401 ServerApp] jupyterlab_code_formatter | extension was successfully loaded.
+[I 2026-02-23 00:01:51.401 ServerApp] [Jupytext Server Extension] NotebookApp.contents_manager_class is (a subclass of) jupytext.TextFileContentsManager already - OK
+[I 2026-02-23 00:01:51.401 ServerApp] jupyterlab_jupytext | extension was successfully loaded.
+[I 2026-02-23 00:01:51.696 ServerApp] import tensorboard error, check tensorflow install
+[I 2026-02-23 00:01:51.696 ServerApp] jupyterlab_tensorboard_pro extension loaded.
+[I 2026-02-23 00:01:51.696 ServerApp] jupyterlab_tensorboard_pro | extension was successfully loaded.
+[I 2026-02-23 00:01:51.697 ServerApp] notebook | extension was successfully loaded.
+[I 2026-02-23 00:01:51.698 ServerApp] Serving notebooks from local directory: /workspace/ML/Clipasso/CLIPasso
+[I 2026-02-23 00:01:51.698 ServerApp] Jupyter Server 2.17.0 is running at:
+[I 2026-02-23 00:01:51.698 ServerApp] http://hostname:8888/lab?token=...
+[I 2026-02-23 00:01:51.698 ServerApp]     http://127.0.0.1:8888/lab?token=...
+[I 2026-02-23 00:01:51.698 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[I 2026-02-23 00:01:51.717 ServerApp] Skipped non-installed server(s): basedpyright, bash-language-server, dockerfile-language-server-nodejs, javascript-typescript-langserver, jedi-language-server, julia-language-server, pyrefly, pyright, python-language-server, python-lsp-server, r-languageserver, sql-language-server, texlab, typescript-language-server, unified-language-server, vscode-css-languageserver-bin, vscode-html-languageserver-bin, vscode-json-languageserver-bin, yaml-language-server
+[I 2026-02-23 00:01:53.294 ServerApp] 302 GET / (@172.17.0.1) 0.31ms
+[I 2026-02-23 00:01:53.471 LabApp] 302 GET /lab? (@172.17.0.1) 0.54ms
+[I 2026-02-23 00:04:09.824 ServerApp] User 562e984aafca4a508fb908d4ff80f8ae logged in.
+[I 2026-02-23 00:04:09.824 ServerApp] 302 POST /login?next=%2Flab%3F (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.03ms
+[W 2026-02-23 00:04:15.186 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-02-23 00:04:15.262 ServerApp] 404 GET /api/tensorboard_pro?1771805055124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 4.31ms referer=http://127.0.0.1:8889/lab?
+[W 2026-02-23 00:04:15.378 ServerApp] 404 GET /api/tensorboard_pro_static_config?1771805055124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.49ms referer=http://127.0.0.1:8889/lab?
+[I 2026-02-23 00:04:25.173 ServerApp] Writing notebook-signing key to /workspace/ML/Clipasso/CLIPasso/.local/share/jupyter/notebook_secret
+[W 2026-02-23 00:04:25.174 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:04:25.360 ServerApp] 404 GET /api/tensorboard_pro?1771805065126 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.94ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:04:26.728 ServerApp] Kernel started: 068d648a-c5f4-49cf-b6ef-8145e0e051b3
+[I 2026-02-23 00:04:27.712 ServerApp] Connecting to kernel 068d648a-c5f4-49cf-b6ef-8145e0e051b3.
+[W 2026-02-23 00:04:27.713 ServerApp] The websocket_ping_timeout (90000) cannot be longer than the websocket_ping_interval (30000).
+    Setting websocket_ping_timeout=30000
+[I 2026-02-23 00:04:28.044 ServerApp] Starting buffering for 068d648a-c5f4-49cf-b6ef-8145e0e051b3:8f6b738b-99e4-477f-9873-3c7ba1161746
+[I 2026-02-23 00:04:28.459 ServerApp] Connecting to kernel 068d648a-c5f4-49cf-b6ef-8145e0e051b3.
+[I 2026-02-23 00:04:29.141 ServerApp] Connecting to kernel 068d648a-c5f4-49cf-b6ef-8145e0e051b3.
+[W 2026-02-23 00:04:35.244 ServerApp] 404 GET /api/tensorboard_pro?1771805075125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.71ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:04:45.243 ServerApp] 404 GET /api/tensorboard_pro?1771805085126 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.66ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:04:55.243 ServerApp] 404 GET /api/tensorboard_pro?1771805095125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.02ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_73', 'msg_type': 'comm_open', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 4, 56, 485665, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_73', 'msg_type': 'comm_open', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'state': {'_model_module': '@jupyter-widgets/base', '_model_module_version': '2.0.0', '_model_name': 'LayoutModel', '_view_count': None, '_view_module': '@jupyter-widgets/base', '_view_module_version': '2.0.0', '_view_name': 'LayoutView', 'align_content': None, 'align_items': None, 'align_self': None, 'border_bottom': None, 'border_left': None, 'border_right': None, 'border_top': None, 'bottom': None, 'display': None, 'flex': None, 'flex_flow': None, 'grid_area': None, 'grid_auto_columns': None, 'grid_auto_flow': None, 'grid_auto_rows': None, 'grid_column': None, 'grid_gap': None, 'grid_row': None, 'grid_template_areas': None, 'grid_template_columns': None, 'grid_template_rows': None, 'height': None, 'justify_content': None, 'justify_items': None, 'left': None, 'margin': None, 'max_height': None, 'max_width': None, 'min_height': None, 'min_width': None, 'object_fit': None, 'object_position': None, 'order': None, 'overflow': None, 'padding': None, 'right': None, 'top': None, 'visibility': None, 'width': None}, 'buffer_paths': []}, 'comm_id': '9cc22c8d08674a80a37c70184b0ee02f', 'target_name': 'jupyter.widget', 'target_module': None}, 'metadata': {'version': '2.1.0'}}
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_74', 'msg_type': 'comm_open', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 4, 56, 486419, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_74', 'msg_type': 'comm_open', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'state': {'_model_module': '@jupyter-widgets/controls', '_model_module_version': '2.0.0', '_model_name': 'SliderStyleModel', '_view_count': None, '_view_module': '@jupyter-widgets/base', '_view_module_version': '2.0.0', '_view_name': 'StyleView', 'description_width': '', 'handle_color': None}, 'buffer_paths': []}, 'comm_id': 'f454c038ab944e1e9579ec6982ceedf1', 'target_name': 'jupyter.widget', 'target_module': None}, 'metadata': {'version': '2.1.0'}}
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_75', 'msg_type': 'comm_open', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 4, 56, 486613, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_75', 'msg_type': 'comm_open', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'state': {'_dom_classes': (), '_model_module': '@jupyter-widgets/controls', '_model_module_version': '2.0.0', '_model_name': 'IntSliderModel', '_view_count': None, '_view_module': '@jupyter-widgets/controls', '_view_module_version': '2.0.0', '_view_name': 'IntSliderView', 'behavior': 'drag-tap', 'continuous_update': True, 'description': '', 'description_allow_html': False, 'disabled': False, 'layout': 'IPY_MODEL_9cc22c8d08674a80a37c70184b0ee02f', 'max': 100, 'min': 0, 'orientation': 'horizontal', 'readout': True, 'readout_format': 'd', 'step': 1, 'style': 'IPY_MODEL_f454c038ab944e1e9579ec6982ceedf1', 'tabbable': None, 'tooltip': None, 'value': 0}, 'buffer_paths': []}, 'comm_id': 'e24c0b136bfc462292c6fc8114404a1d', 'target_name': 'jupyter.widget', 'target_module': None}, 'metadata': {'version': '2.1.0'}}
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_76', 'msg_type': 'display_data', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 4, 56, 487764, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_76', 'msg_type': 'display_data', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'text/plain': 'IntSlider(value=0)', 'application/vnd.jupyter.widget-view+json': {'version_major': 2, 'version_minor': 0, 'model_id': 'e24c0b136bfc462292c6fc8114404a1d'}}, 'metadata': {}, 'transient': {}}, 'metadata': {}}
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_77', 'msg_type': 'comm_open', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 4, 56, 488132, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_77', 'msg_type': 'comm_open', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'state': {'_model_module': '@jupyter-widgets/base', '_model_module_version': '2.0.0', '_model_name': 'LayoutModel', '_view_count': None, '_view_module': '@jupyter-widgets/base', '_view_module_version': '2.0.0', '_view_name': 'LayoutView', 'align_content': None, 'align_items': None, 'align_self': None, 'border_bottom': None, 'border_left': None, 'border_right': None, 'border_top': None, 'bottom': None, 'display': None, 'flex': None, 'flex_flow': None, 'grid_area': None, 'grid_auto_columns': None, 'grid_auto_flow': None, 'grid_auto_rows': None, 'grid_column': None, 'grid_gap': None, 'grid_row': None, 'grid_template_areas': None, 'grid_template_columns': None, 'grid_template_rows': None, 'height': None, 'justify_content': None, 'justify_items': None, 'left': None, 'margin': None, 'max_height': None, 'max_width': None, 'min_height': None, 'min_width': None, 'object_fit': None, 'object_position': None, 'order': None, 'overflow': None, 'padding': None, 'right': None, 'top': None, 'visibility': None, 'width': None}, 'buffer_paths': []}, 'comm_id': 'cb3f01947b99419fa1a88899d06b39d7', 'target_name': 'jupyter.widget', 'target_module': None}, 'metadata': {'version': '2.1.0'}}
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_78', 'msg_type': 'comm_open', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 4, 56, 488275, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_78', 'msg_type': 'comm_open', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'state': {'_dom_classes': (), '_model_module': '@jupyter-widgets/output', '_model_module_version': '1.0.0', '_model_name': 'OutputModel', '_view_count': None, '_view_module': '@jupyter-widgets/output', '_view_module_version': '1.0.0', '_view_name': 'OutputView', 'layout': 'IPY_MODEL_cb3f01947b99419fa1a88899d06b39d7', 'msg_id': '', 'outputs': (), 'tabbable': None, 'tooltip': None}, 'buffer_paths': []}, 'comm_id': '512de8dcbd24406786c91ef359767e2c', 'target_name': 'jupyter.widget', 'target_module': None}, 'metadata': {'version': '2.1.0'}}
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_79', 'msg_type': 'display_data', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 4, 56, 488659, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_79', 'msg_type': 'display_data', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'text/plain': 'Output()', 'application/vnd.jupyter.widget-view+json': {'version_major': 2, 'version_minor': 0, 'model_id': '512de8dcbd24406786c91ef359767e2c'}}, 'metadata': {}, 'transient': {}}, 'metadata': {}}
+[W 2026-02-23 00:05:05.252 ServerApp] 404 GET /api/tensorboard_pro?1771805105126 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.82ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_80', 'msg_type': 'comm_msg', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 5, 6, 337362, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_80', 'msg_type': 'comm_msg', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'data': {'method': 'update', 'state': {'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d'}, 'buffer_paths': []}, 'comm_id': '512de8dcbd24406786c91ef359767e2c'}, 'metadata': {}}
+[IPKernelApp] WARNING | WARNING: attempted to send message from fork
+{'header': {'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_81', 'msg_type': 'clear_output', 'username': 'username', 'session': '08f95851-5070ee04b5a0787e028f2bf1', 'date': datetime.datetime(2026, 2, 23, 0, 5, 6, 340067, tzinfo=datetime.timezone.utc), 'version': '5.3'}, 'msg_id': '08f95851-5070ee04b5a0787e028f2bf1_988_81', 'msg_type': 'clear_output', 'parent_header': {'date': datetime.datetime(2026, 2, 23, 0, 4, 44, 671000, tzinfo=tzutc()), 'msg_id': '51f0c3bf-f41b-4c5d-b0dc-61e9d15a3e9d', 'msg_type': 'execute_request', 'session': 'c9779217-5886-4ee1-a0a5-f071a2846750', 'username': '', 'subshell_id': None, 'version': '5.2'}, 'content': {'wait': False}, 'metadata': {}}
+[W 2026-02-23 00:05:15.244 ServerApp] 404 GET /api/tensorboard_pro?1771805115125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:05:25.263 ServerApp] 404 GET /api/tensorboard_pro?1771805125125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.75ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:05:45.246 ServerApp] 404 GET /api/tensorboard_pro?1771805145125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.96ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:05:55.263 ServerApp] 404 GET /api/tensorboard_pro?1771805155125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.27ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:06:05.269 ServerApp] 404 GET /api/tensorboard_pro?1771805165124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.89ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:06:15.250 ServerApp] 404 GET /api/tensorboard_pro?1771805175124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.72ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:06:25.243 ServerApp] 404 GET /api/tensorboard_pro?1771805185125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.25ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:06:27.598 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:06:27.605 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:06:27.617 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:06:35.265 ServerApp] 404 GET /api/tensorboard_pro?1771805195124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.25ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:06:45.273 ServerApp] 404 GET /api/tensorboard_pro?1771805205123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 10.64ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:06:55.263 ServerApp] 404 GET /api/tensorboard_pro?1771805215124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.78ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:07:05.274 ServerApp] 404 GET /api/tensorboard_pro?1771805225124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 11.04ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:07:15.265 ServerApp] 404 GET /api/tensorboard_pro?1771805235125 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 2.24ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:07:25.243 ServerApp] 404 GET /api/tensorboard_pro?1771805245124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.16ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:07:35.243 ServerApp] 404 GET /api/tensorboard_pro?1771805255124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.01ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:07:45.243 ServerApp] 404 GET /api/tensorboard_pro?1771805265124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.28ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:07:55.242 ServerApp] 404 GET /api/tensorboard_pro?1771805275124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.12ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:08:05.248 ServerApp] 404 GET /api/tensorboard_pro?1771805285124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.04ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:08:15.243 ServerApp] 404 GET /api/tensorboard_pro?1771805295124 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.03ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:08:25.244 ServerApp] 404 GET /api/tensorboard_pro?1771805305123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.12ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:08:31.668 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:08:31.668 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:08:31.669 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:08:45.265 ServerApp] 404 GET /api/tensorboard_pro?1771805325123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.01ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:08:55.265 ServerApp] 404 GET /api/tensorboard_pro?1771805335123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.07ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:09:05.266 ServerApp] 404 GET /api/tensorboard_pro?1771805345123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.99ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:09:15.248 ServerApp] 404 GET /api/tensorboard_pro?1771805355123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.70ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:09:22.688 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:09:22.688 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:09:22.688 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:09:25.247 ServerApp] 404 GET /api/tensorboard_pro?1771805365123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.68ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:09:35.249 ServerApp] 404 GET /api/tensorboard_pro?1771805375123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.02ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:09:45.243 ServerApp] 404 GET /api/tensorboard_pro?1771805385123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.71ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:09:55.254 ServerApp] 404 GET /api/tensorboard_pro?1771805395123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.03ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:10:05.245 ServerApp] 404 GET /api/tensorboard_pro?1771805405123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.70ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:10:15.245 ServerApp] 404 GET /api/tensorboard_pro?1771805415122 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.07ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:10:25.264 ServerApp] 404 GET /api/tensorboard_pro?1771805425123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.67ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:10:30.704 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:10:30.704 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:10:30.704 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:10:35.265 ServerApp] 404 GET /api/tensorboard_pro?1771805435123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.65ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:10:44.236 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:10:44.237 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:10:44.237 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:10:45.241 ServerApp] 404 GET /api/tensorboard_pro?1771805445122 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.66ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:10:55.249 ServerApp] 404 GET /api/tensorboard_pro?1771805455122 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:05.242 ServerApp] 404 GET /api/tensorboard_pro?1771805465121 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.67ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:15.250 ServerApp] 404 GET /api/tensorboard_pro?1771805475122 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.67ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:25.243 ServerApp] 404 GET /api/tensorboard_pro?1771805485122 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.67ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:11:31.015 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:11:31.016 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:31.016 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[I 2026-02-23 00:11:32.416 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:11:32.416 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:32.417 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[I 2026-02-23 00:11:33.297 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:11:33.298 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:33.298 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:11:35.265 ServerApp] 404 GET /api/tensorboard_pro?1771805495121 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.67ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:45.250 ServerApp] 404 GET /api/tensorboard_pro?1771805505123 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.99ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:11:55.242 ServerApp] 404 GET /api/tensorboard_pro?1771805515122 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.00ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:12.549 ServerApp] 404 GET /api/tensorboard_pro?1771805712418 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.01ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:15.242 ServerApp] 404 GET /api/tensorboard_pro?1771805715121 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.04ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:16.744 LabApp] Could not determine jupyterlab build status without nodejs
+[W 2026-02-23 00:15:16.756 ServerApp] 404 GET /api/tensorboard_pro?1771805716633 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.63ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:17.010 ServerApp] 404 GET /api/tensorboard_pro_static_config?1771805716633 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 11.74ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:15:17.361 ServerApp] Connecting to kernel 068d648a-c5f4-49cf-b6ef-8145e0e051b3.
+[W 2026-02-23 00:15:17.840 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[I 2026-02-23 00:15:19.285 ServerApp] Connecting to kernel 068d648a-c5f4-49cf-b6ef-8145e0e051b3.
+[W 2026-02-23 00:15:26.760 ServerApp] 404 GET /api/tensorboard_pro?1771805726635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.10ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:36.755 ServerApp] 404 GET /api/tensorboard_pro?1771805736635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.95ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:46.757 ServerApp] 404 GET /api/tensorboard_pro?1771805746635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.01ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/aarch64-linux-gnu --incdir=/usr/include/aarch64-linux-gnu --arch=arm64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+Input #0, image2, from '/workspace/ML/Clipasso/CLIPasso/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_*.png':
+  Duration: 00:00:10.10, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 448x448, 10 fps, 10 tbr, 10 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0xc24bb711bf70] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0xc24bb711bf70] profile High 4:4:4 Predictive, level 3.0, 4:4:4, 8-bit
+[libx264 @ 0xc24bb711bf70] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=4 threads=14 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=10 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=abr mbtree=1 bitrate=20000 ratetol=1.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/workspace/ML/Clipasso/CLIPasso/output_sketches/flamingo/flamingo_8strokes_seed1000/sketch.mp4':
+  Metadata:
+    encoder         : Lavf60.16.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv444p(tv, progressive), 448x448, q=2-31, 20000 kb/s, 10 fps, 10240 tbn
+    Metadata:
+      encoder         : Lavc60.31.102 libx264
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/20000000 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0kB time=N/A bitrate=N/A speed=N/A    [out#0/mp4 @ 0xc24bb711b980] video:848kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.234691%
+frame=  101 fps=0.0 q=-1.0 Lsize=     850kB time=00:00:09.80 bitrate= 710.5kbits/s speed=46.6x    
+[libx264 @ 0xc24bb711bf70] frame I:1     Avg QP: 0.16  size:  2629
+[libx264 @ 0xc24bb711bf70] frame P:27    Avg QP: 1.51  size:  9764
+[libx264 @ 0xc24bb711bf70] frame B:73    Avg QP: 4.77  size:  8238
+[libx264 @ 0xc24bb711bf70] consecutive B-frames:  2.0%  2.0%  8.9% 87.1%
+[libx264 @ 0xc24bb711bf70] mb I  I16..4: 96.2%  0.0%  3.8%
+[libx264 @ 0xc24bb711bf70] mb P  I16..4:  2.6%  0.1%  1.0%  P16..4:  3.3%  4.7%  4.4%  0.0%  0.0%    skip:84.0%
+[libx264 @ 0xc24bb711bf70] mb B  I16..4:  0.0%  0.0%  0.1%  B16..8:  4.6%  4.6%  5.7%  direct: 1.0%  skip:84.0%  L0:44.2% L1:32.5% BI:23.3%
+[libx264 @ 0xc24bb711bf70] final ratefactor: -30.73
+[libx264 @ 0xc24bb711bf70] 8x8 transform intra:1.5% inter:0.3%
+[libx264 @ 0xc24bb711bf70] coded y,u,v intra: 10.4% 0.0% 0.0% inter: 7.9% 0.0% 0.0%
+[libx264 @ 0xc24bb711bf70] i16 v,h,dc,p: 93%  4%  2%  0%
+[libx264 @ 0xc24bb711bf70] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16%  2% 81%  0%  1%  0%  0%  0%  0%
+[libx264 @ 0xc24bb711bf70] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 19% 17% 42%  2%  6%  3%  6%  2%  2%
+[libx264 @ 0xc24bb711bf70] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0xc24bb711bf70] ref P L0: 51.0%  3.7% 24.3% 21.0%
+[libx264 @ 0xc24bb711bf70] ref B L0: 72.0% 20.7%  7.4%
+[libx264 @ 0xc24bb711bf70] ref B L1: 87.0% 13.0%
+[libx264 @ 0xc24bb711bf70] kb/s:687.26
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/aarch64-linux-gnu --incdir=/usr/include/aarch64-linux-gnu --arch=arm64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/workspace/ML/Clipasso/CLIPasso/output_sketches/flamingo/flamingo_8strokes_seed1000/sketch.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Duration: 00:00:10.10, start: 0.000000, bitrate: 689 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High 4:4:4 Predictive) (avc1 / 0x31637661), yuv444p(progressive), 448x448, 687 kb/s, 10 fps, 10 tbr, 10240 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 libx264
+Stream mapping:
+  Stream #0:0 (h264) -> trim:default
+  Stream #0:0 (h264) -> concat
+  Stream #0:0 (h264) -> overlay
+  overlay:default -> Stream #0:0 (libx264)
+Press [q] to stop, [?] for help
+[libx264 @ 0xab7065b8de60] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0xab7065b8de60] profile High, level 2.1, 4:2:0, 8-bit
+[libx264 @ 0xab7065b8de60] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=14 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=10 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/workspace/ML/Clipasso/CLIPasso/output_sketches/flamingo/flamingo_8strokes_seed1000/sketch_longer.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 448x448, q=2-31, 10 fps, 10240 tbn
+    Metadata:
+      encoder         : Lavc60.31.102 libx264
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0kB time=N/A bitrate=N/A speed=N/A    [W 2026-02-23 00:15:48.114 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805747992 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 2.34ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:48.115 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805747992 (172.17.0.1): file or directory does not exist: 'output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_'
+[out#0/mp4 @ 0xab7065b8d130] video:251kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.893073%
+frame=  121 fps=0.0 q=-1.0 Lsize=     253kB time=00:00:11.80 bitrate= 175.8kbits/s speed=52.6x    
+[libx264 @ 0xab7065b8de60] frame I:1     Avg QP: 5.05  size:  1091
+[libx264 @ 0xab7065b8de60] frame P:32    Avg QP:19.60  size:  2988
+[libx264 @ 0xab7065b8de60] frame B:88    Avg QP:24.48  size:  1813
+[libx264 @ 0xab7065b8de60] consecutive B-frames:  1.7%  3.3%  2.5% 92.6%
+[libx264 @ 0xab7065b8de60] mb I  I16..4: 96.0%  0.1%  3.8%
+[libx264 @ 0xab7065b8de60] mb P  I16..4:  1.1%  1.3%  1.1%  P16..4:  5.3%  4.5%  3.4%  0.0%  0.0%    skip:83.3%
+[libx264 @ 0xab7065b8de60] mb B  I16..4:  0.1%  0.2%  0.1%  B16..8:  7.6%  5.2%  2.6%  direct: 0.4%  skip:83.7%  L0:47.8% L1:37.4% BI:14.7%
+[libx264 @ 0xab7065b8de60] 8x8 transform intra:25.1% inter:1.5%
+[libx264 @ 0xab7065b8de60] coded y,uvDC,uvAC intra: 11.2% 0.0% 0.0% inter: 6.0% 0.0% 0.0%
+[libx264 @ 0xab7065b8de60] i16 v,h,dc,p: 86%  9%  5%  0%
+[libx264 @ 0xab7065b8de60] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  5%  6% 89%  0%  0%  0%  0%  0%  0%
+[libx264 @ 0xab7065b8de60] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 18% 20% 39%  2%  7%  3%  6%  2%  2%
+[libx264 @ 0xab7065b8de60] i8c dc,h,v,p: 100%  0%  0%  0%
+[libx264 @ 0xab7065b8de60] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0xab7065b8de60] ref P L0: 57.4%  5.0% 21.6% 16.0%
+[libx264 @ 0xab7065b8de60] ref B L0: 69.9% 22.7%  7.4%
+[libx264 @ 0xab7065b8de60] ref B L1: 86.8% 13.2%
+[libx264 @ 0xab7065b8de60] kb/s:169.45
+[W 2026-02-23 00:15:48.345 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748225 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 2.11ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:48.345 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748225 (172.17.0.1): file or directory does not exist: 'output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_'
+[W 2026-02-23 00:15:48.350 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748227 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 3.08ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:48.350 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748227 (172.17.0.1): file or directory does not exist: 'output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_'
+[W 2026-02-23 00:15:48.519 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748350 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 2.00ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:48.519 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748350 (172.17.0.1): file or directory does not exist: 'output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_'
+[W 2026-02-23 00:15:48.521 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748351 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.67ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:15:48.521 ServerApp] 404 GET /api/contents/output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_?content=0&hash=0&1771805748351 (172.17.0.1): file or directory does not exist: 'output_sketches/flamingo/flamingo_8strokes_seed1000/svg_to_png/iter_'
+[W 2026-02-23 00:15:56.754 ServerApp] 404 GET /api/tensorboard_pro?1771805756635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:16:06.766 ServerApp] 404 GET /api/tensorboard_pro?1771805766635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.01ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:16:16.766 ServerApp] 404 GET /api/tensorboard_pro?1771805776635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.66ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:16:26.760 ServerApp] 404 GET /api/tensorboard_pro?1771805786635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.01ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:16:36.758 ServerApp] 404 GET /api/tensorboard_pro?1771805796635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.68ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:16:46.757 ServerApp] 404 GET /api/tensorboard_pro?1771805806635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.72ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:16:56.788 ServerApp] 404 GET /api/tensorboard_pro?1771805816635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:16:58.461 ServerApp] WebSocket ping timeout after 119835 ms.
+[W 2026-02-23 00:17:06.756 ServerApp] 404 GET /api/tensorboard_pro?1771805826634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:17:16.756 ServerApp] 404 GET /api/tensorboard_pro?1771805836634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:17:20.425 ServerApp] Saving file at /CLIPasso-local-demo.ipynb
+[I 2026-02-23 00:17:20.425 ServerApp] Saving CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:17:20.425 ServerApp] Notebook CLIPasso-local-demo.ipynb is not trusted
+[W 2026-02-23 00:17:26.767 ServerApp] 404 GET /api/tensorboard_pro?1771805846634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.03ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:17:36.767 ServerApp] 404 GET /api/tensorboard_pro?1771805856634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.67ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:17:46.766 ServerApp] 404 GET /api/tensorboard_pro?1771805866634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.01ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:17:56.767 ServerApp] 404 GET /api/tensorboard_pro?1771805876634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.68ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:18:06.769 ServerApp] 404 GET /api/tensorboard_pro?1771805886635 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 1.05ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:18:16.752 ServerApp] 404 GET /api/tensorboard_pro?1771805896633 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:18:26.767 ServerApp] 404 GET /api/tensorboard_pro?1771805906634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.68ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:18:36.761 ServerApp] 404 GET /api/tensorboard_pro?1771805916634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.68ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:18:46.755 ServerApp] 404 GET /api/tensorboard_pro?1771805926634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.69ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:18:56.755 ServerApp] 404 GET /api/tensorboard_pro?1771805936634 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.70ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb
+[W 2026-02-23 00:19:06.755 ServerApp] 404 GET /api/tensorboard_pro?1771805946633 (562e984aafca4a508fb908d4ff80f8ae@172.17.0.1) 0.70ms referer=http://127.0.0.1:8889/lab/tree/CLIPasso-local-demo.ipynb

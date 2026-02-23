@@ -37,6 +37,37 @@ cd CLIPasso/
 ```
 Now you are all set and ready to move to the next stage (Run Demo).
 
+### Local Docker workflow for this repository
+This repository includes a reproducible CUDA-enabled Docker setup that builds CLIPasso in-place and installs all runtime dependencies.
+
+From the repository root (`Sketchwars`):
+```bash
+./run_container.sh
+docker exec -it clipasso_cuda_dev bash
+```
+
+Inside the container:
+```bash
+cd /workspace/ML/Clipasso/CLIPasso
+python run_clipasso.py --input target_images/camel.png --num_iter 1001 --num_strokes 16 --num_sketches 1
+```
+
+You can start Jupyter Lab from the repository root:
+```bash
+./run_notebook.sh
+```
+
+Optional environment variables:
+```bash
+NOTEBOOK_PORT=8888 NOTEBOOK_TOKEN=clipasso ./run_notebook.sh
+```
+
+Manual in-container command (if needed):
+```bash
+cd /workspace/ML/Clipasso/CLIPasso
+jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --ServerApp.token='clipasso' --NotebookApp.token='clipasso'
+```
+
 ### Installation via pip
 Note that it is recommended to use the provided docker image, as we rely on diffvg which has specific requirements and does not compile smoothly on every environment.
 1.  Clone the repo:

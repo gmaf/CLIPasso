@@ -4,7 +4,6 @@ import re
 
 import imageio
 import matplotlib.pyplot as plt
-import moviepy.editor as mvp
 import numpy as np
 import pydiffvg
 import torch

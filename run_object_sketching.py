@@ -77,8 +77,11 @@ if args.colab:
 seeds = list(range(0, args.num_sketches * 1000, 1000))
 
 exit_codes = []
-manager = mp.Manager()
-losses_all = manager.dict()
+if multiprocess:
+    manager = mp.Manager()
+    losses_all = manager.dict()
+else:
+    losses_all = {}
 
 
 def run(seed, wandb_name):
@@ -146,7 +149,7 @@ for seed in seeds:
     else:
         run(seed, wandb_name)
 
-if args.display:
+if args.display and multiprocess:
     time.sleep(10)
     P.apply_async(display_, (0, f"{test_name}_{args.num_strokes}strokes_seed0"))
 

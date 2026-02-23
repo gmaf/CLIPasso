@@ -391,5 +391,6 @@ takes roughly 5–15 minutes.
 | `CLIP_/clip/auxilary.py:16` | `F._pad` → `F.pad` | Private API removed in torch 2.x |
 | `CLIPasso-local-demo.ipynb` Cell 3 | Replace CUDA check with M4-aware output | No CUDA on Apple Silicon |
 | `CLIPasso-local-demo.ipynb` Cell 4 | `--num_sketches 1 --multiprocess 0 --num_iter 500` | macOS fork safety + sensible defaults |
+| `run_object_sketching.py:80` | Guard `mp.Manager()` inside `if multiprocess:` | Manager spawn crashes in Jupyter on macOS even with `--multiprocess 0` |
 | `simonbohnen/diffvg` `setup.py` | `-D_VSTD=std` compile flag | `_VSTD` removed in AppleClang 17 libc++ |
 | `simonbohnen/diffvg` `setup.py` | `-DPYTHON_EXECUTABLE=sys.executable` | Prevent CMake picking Homebrew Python 3.14 |
